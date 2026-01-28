@@ -5,7 +5,7 @@ import java.util.List;
 import org.springframework.stereotype.Service;
 import com.example.demo.dto.ProductDTO;
 import com.example.demo.exceptions.NotFoundException;
-import com.example.demo.mappers.Mapper;
+import com.example.demo.mappers.MapperProduct;
 import com.example.demo.model.Product;
 import com.example.demo.repository.ProductRepository;
 
@@ -18,18 +18,18 @@ public class ProductService implements IProductService {
 		this.repo = repo;
 	}
 
-	// findall devuelve producto, pero lo necesitamos en productoDTO 
-	// hacemos un mapeo 
+	// findall devuelve producto, pero lo necesitamos en productoDTO
+	// hacemos un mapeo
 	@Override
 	public List<ProductDTO> getProducts() {
-		return repo.findAll().stream().map(Mapper::toDTO).toList();
+		return repo.findAll().stream().map(MapperProduct::toDTO).toList();
 	}
 
 	@Override
 	public ProductDTO createProduct(ProductDTO productDTO) {
-		Product prod = Mapper.toEntity(productDTO);
+		Product prod = MapperProduct.toEntity(productDTO);
 		Product saved = repo.save(prod);
-		return Mapper.toDTO(saved);
+		return MapperProduct.toDTO(saved);
 	}
 
 	@Override
@@ -37,9 +37,9 @@ public class ProductService implements IProductService {
 		// verify if exists product
 		Product prod = repo.findById(id).orElseThrow(() -> new NotFoundException("Product not found"));
 
-		Mapper.updateEntityProduct(productDTO, prod);
+		MapperProduct.updateEntityProduct(productDTO, prod);
 
-		return Mapper.toDTO(repo.save(prod));
+		return MapperProduct.toDTO(repo.save(prod));
 	}
 
 	@Override

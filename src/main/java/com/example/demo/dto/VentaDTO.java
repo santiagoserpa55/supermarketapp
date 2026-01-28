@@ -11,6 +11,10 @@ public class VentaDTO {
 	private List<DetalleVentaDTO> detalle;
 	private Double total;
 	
+	public VentaDTO() {
+		
+	}
+	
 	public VentaDTO(Builder builder) {
 		this.id = builder.id;
 		this.fecha = builder.fecha;
