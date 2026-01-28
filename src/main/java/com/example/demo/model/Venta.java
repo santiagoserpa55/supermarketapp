@@ -29,8 +29,7 @@ public class Venta {
 	public Venta() {
 	}
 
-	public Venta(Long id, LocalDate fecha, String estado, Sucursal sucursal, List<DetalleVenta> detalle, Double total) {
-		this.id = id;
+	public Venta(LocalDate fecha, String estado, Sucursal sucursal, List<DetalleVenta> detalle, Double total) {
 		this.fecha = fecha;
 		this.estado = estado;
 		this.sucursal = sucursal;

@@ -34,7 +34,7 @@ public class ProductController {
 		ProductDTO creado = prodService.createProduct(prodDTO);
 		return ResponseEntity.created(URI.create("/api/products" + creado.getId())).body(creado);
 	}
-	//actualiza el producto y devuelve un 204 es igual a exitoso sin cuerpo
+	//actualiza el producto y devuelve un 204 es like a successful sin body
 	@PutMapping("/{id}")
 	public ResponseEntity<ProductDTO> updateProduct(
 			@PathVariable("id") Long id,
